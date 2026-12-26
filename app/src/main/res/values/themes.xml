@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MCLandLauncher" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/mc_obsidian</item>
+        <item name="android:statusBarColor">@color/mc_deep</item>
+        <item name="android:navigationBarColor">@color/mc_obsidian</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="Theme.MCLandLauncher.Game" parent="Theme.MCLandLauncher">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:keepScreenOn">true</item>
+    </style>
+</resources>

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26T00:00:00Z",
+  "latestApk": {
+    "id": "mcland-apk",
+    "name": "MCLandLauncher.apk",
+    "version": "1.0.0",
+    "fileId": "REPLACE_WITH_APK_DRIVE_FILE_ID",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=REPLACE_WITH_APK_DRIVE_FILE_ID",
+    "sha256": "",
+    "sizeBytes": 0
+  },
+  "runtimes": [
+    {
+      "id": "jre8",
+      "name": "OpenJDK 8 ARM64 (MC 1.8 - 1.16.5)",
+      "version": "8u422",
+      "fileId": "REPLACE_WITH_JRE8_FILE_ID",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=REPLACE_WITH_JRE8_FILE_ID",
+      "sha256": "",
+      "sizeBytes": 48000000
+    },
+    {
+      "id": "jre17",
+      "name": "OpenJDK 17 ARM64 (MC 1.17 - 1.20.4)",
+      "version": "17.0.12",
+      "fileId": "REPLACE_WITH_JRE17_FILE_ID",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=REPLACE_WITH_JRE17_FILE_ID",
+      "sha256": "",
+      "sizeBytes": 72000000
+    },
+    {
+      "id": "jre21",
+      "name": "OpenJDK 21 ARM64 (MC 1.20.5 - 1.21.x)",
+      "version": "21.0.5",
+      "fileId": "REPLACE_WITH_JRE21_FILE_ID",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=REPLACE_WITH_JRE21_FILE_ID",
+      "sha256": "",
+      "sizeBytes": 86000000
+    },
+    {
+      "id": "lwjgl3",
+      "name": "LWJGL3 + GL4ES / Zink / ANGLE Natives",
+      "version": "3.3.4",
+      "fileId": "REPLACE_WITH_LWJGL3_FILE_ID",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=REPLACE_WITH_LWJGL3_FILE_ID",
+      "sha256": "",
+      "sizeBytes": 45000000
+    }
+  ]
+}

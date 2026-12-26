@@ -1,0 +1,85 @@
+name: Build MCLand Launcher APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      drive_manifest_url:
+        description: "Optional Google Drive manifest HTTPS URL"
+        required: false
+        default: ""
+      upload_to_drive:
+        description: "Upload compiled APK to Google Drive (requires GDRIVE_SERVICE_ACCOUNT_JSON & GDRIVE_FOLDER_ID secrets)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Debug & Release APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Run JVM unit tests
+        run: gradle testDebugUnitTest --no-daemon
+
+      - name: Build Debug & Release APKs
+        env:
+          DRIVE_MANIFEST_URL: ${{ inputs.drive_manifest_url || vars.DRIVE_MANIFEST_URL }}
+        run: |
+          ARGS=""
+          if [ -n "$DRIVE_MANIFEST_URL" ]; then
+            ARGS="-PdriveManifestUrl=$DRIVE_MANIFEST_URL"
+          fi
+          gradle assembleDebug assembleRelease $ARGS --no-daemon
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MCLandLauncher-debug-apk
+          path: app/build/outputs/apk/debug/MCLandLauncher-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MCLandLauncher-release-apk
+          path: app/build/outputs/apk/release/MCLandLauncher.apk
+          if-no-files-found: error
+
+      - name: Optional Google Drive Upload
+        if: ${{ inputs.upload_to_drive && secrets.GDRIVE_SERVICE_ACCOUNT_JSON != '' && secrets.GDRIVE_FOLDER_ID != '' }}
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: |
+          python3 -m pip install --quiet google-api-python-client google-auth
+          python3 drive/upload_to_drive.py \
+            --file app/build/outputs/apk/release/MCLandLauncher.apk \
+            --folder-id "$GDRIVE_FOLDER_ID" \
+            --update-manifest drive/runtime-manifest.template.json

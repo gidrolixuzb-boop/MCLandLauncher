@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T13:24:19Z",
+  "updatedAt": "2026-12-26T13:43:15Z",
   "driveFolderId": "1zJAtxjWTi7KpHU_Szy1JsBTwwW6Y2lOO",
   "runtimesFolderId": "1_DoHQOt8ZlnZJTbLOvdB2ME6w9lWQx5I",
   "latestApk": {
     "id": "mcland-apk",
     "name": "MCLandLauncher.apk",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "fileId": "1cW8JpMGytUVe8-b3ietsoI5FkESTFc-s",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1cW8JpMGytUVe8-b3ietsoI5FkESTFc-s",
-    "sha256": "47109465c79352dab9039622d940336ddf69e9c26d8c0950a50ba67875637999",
-    "sizeBytes": 10770444
+    "sha256": "008a5c9d87f19e4c4d484e64e9edad64fb0d8b30cc01aeb1707f3d206b974177",
+    "sizeBytes": 10767666
   },
   "debugApk": {
     "id": "mcland-debug-apk",
     "name": "MCLandLauncher-debug.apk",
-    "version": "1.0.0-debug",
+    "version": "1.0.1-debug",
     "fileId": "1wg8HktKkp1fYqawsEggOt3aNlqWNA-0X",
     "downloadUrl": "https://drive.google.com/uc?export=download&id=1wg8HktKkp1fYqawsEggOt3aNlqWNA-0X",
-    "sha256": "7cfb08ad8c5998a47198aa76eea220a9f8922db0dfcedd5bc27750ad637dfb37",
-    "sizeBytes": 16578849
+    "sha256": "866a918229eee36a6ab2b15c5e006482a1d3a5c42e659dbbddef63bc1f2c98c7",
+    "sizeBytes": 16560729
   },
   "runtimes": [
     {

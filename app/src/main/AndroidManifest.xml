@@ -18,6 +18,7 @@
         android:label="@string/app_name"
         android:largeHeap="true"
         android:supportsRtl="true"
+        android:testOnly="false"
         android:theme="@style/Theme.MCLandLauncher">
 
         <!-- Main Landscape Hub -->

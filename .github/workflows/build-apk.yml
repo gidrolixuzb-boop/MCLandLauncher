@@ -53,12 +53,34 @@ jobs:
       - name: Build Debug & Release APKs
         env:
           DRIVE_MANIFEST_URL: ${{ inputs.drive_manifest_url || vars.DRIVE_MANIFEST_URL }}
+          MCLAND_KEYSTORE_BASE64: ${{ secrets.MCLAND_KEYSTORE_BASE64 }}
+          MCLAND_KEYSTORE_PASSWORD: ${{ secrets.MCLAND_KEYSTORE_PASSWORD }}
+          MCLAND_KEY_ALIAS: ${{ secrets.MCLAND_KEY_ALIAS }}
+          MCLAND_KEY_PASSWORD: ${{ secrets.MCLAND_KEY_PASSWORD }}
         run: |
           ARGS=""
           if [ -n "$DRIVE_MANIFEST_URL" ]; then
             ARGS="-PdriveManifestUrl=$DRIVE_MANIFEST_URL"
           fi
+          if [ -n "$MCLAND_KEYSTORE_BASE64" ]; then
+            echo "$MCLAND_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mcland-release.jks"
+            export MCLAND_KEYSTORE_PATH="$RUNNER_TEMP/mcland-release.jks"
+          fi
           gradle assembleDebug assembleRelease $ARGS --no-daemon
+
+      - name: Verify APK v1/v2/v3 signatures
+        run: |
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          for APK in \
+            app/build/outputs/apk/debug/MCLandLauncher-debug.apk \
+            app/build/outputs/apk/release/MCLandLauncher.apk; do
+            echo "=== Verifying $APK ==="
+            OUT="$("$APKSIGNER" verify --verbose --min-sdk-version 21 "$APK" 2>/dev/null)"
+            echo "$OUT" | grep -E "Verifies|Verified using|Number of signers"
+            echo "$OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
+            echo "$OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
+            echo "$OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): true"
+          done
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4

@@ -12,8 +12,8 @@ android {
         applicationId = "com.mcland.launcher"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -31,14 +31,57 @@ android {
         }
     }
 
+    val releaseStorePath = System.getenv("MCLAND_KEYSTORE_PATH")
+        ?: (project.findProperty("mclandKeystorePath") as String?)
+    val releaseStorePassword = System.getenv("MCLAND_KEYSTORE_PASSWORD")
+        ?: (project.findProperty("mclandKeystorePassword") as String?)
+    val releaseKeyAlias = System.getenv("MCLAND_KEY_ALIAS")
+        ?: (project.findProperty("mclandKeyAlias") as String?)
+    val releaseKeyPassword = System.getenv("MCLAND_KEY_PASSWORD")
+        ?: (project.findProperty("mclandKeyPassword") as String?)
+    val hasCustomReleaseKey = !releaseStorePath.isNullOrBlank() &&
+        file(releaseStorePath).exists() &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        getByName("debug") {
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+            enableV4Signing = false
+        }
+        create("releaseSigning") {
+            if (hasCustomReleaseKey) {
+                storeFile = file(releaseStorePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            } else {
+                val fallbackDebug = getByName("debug")
+                storeFile = fallbackDebug.storeFile
+                storePassword = fallbackDebug.storePassword
+                keyAlias = fallbackDebug.keyAlias
+                keyPassword = fallbackDebug.keyPassword
+            }
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+            enableV4Signing = false
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
         }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("releaseSigning")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -61,6 +104,10 @@ android {
     }
 
     packaging {
+        jniLibs {
+            // Avoids 16KB/4KB uncompressed native lib alignment failures on Android 15/16 installers
+            useLegacyPackaging = true
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }

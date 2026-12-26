@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26T13:24:19Z",
+  "driveFolderId": "1zJAtxjWTi7KpHU_Szy1JsBTwwW6Y2lOO",
+  "runtimesFolderId": "1_DoHQOt8ZlnZJTbLOvdB2ME6w9lWQx5I",
+  "latestApk": {
+    "id": "mcland-apk",
+    "name": "MCLandLauncher.apk",
+    "version": "1.0.0",
+    "fileId": "1cW8JpMGytUVe8-b3ietsoI5FkESTFc-s",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1cW8JpMGytUVe8-b3ietsoI5FkESTFc-s",
+    "sha256": "47109465c79352dab9039622d940336ddf69e9c26d8c0950a50ba67875637999",
+    "sizeBytes": 10770444
+  },
+  "debugApk": {
+    "id": "mcland-debug-apk",
+    "name": "MCLandLauncher-debug.apk",
+    "version": "1.0.0-debug",
+    "fileId": "1wg8HktKkp1fYqawsEggOt3aNlqWNA-0X",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1wg8HktKkp1fYqawsEggOt3aNlqWNA-0X",
+    "sha256": "7cfb08ad8c5998a47198aa76eea220a9f8922db0dfcedd5bc27750ad637dfb37",
+    "sizeBytes": 16578849
+  },
+  "runtimes": [
+    {
+      "id": "jre8",
+      "name": "OpenJDK 8 ARM64 (MC 1.8 - 1.16.5)",
+      "version": "8u422",
+      "fileId": "",
+      "downloadUrl": "",
+      "sha256": "",
+      "sizeBytes": 48000000
+    },
+    {
+      "id": "jre17",
+      "name": "OpenJDK 17 ARM64 (MC 1.17 - 1.20.4)",
+      "version": "17.0.12",
+      "fileId": "",
+      "downloadUrl": "",
+      "sha256": "",
+      "sizeBytes": 72000000
+    },
+    {
+      "id": "jre21",
+      "name": "OpenJDK 21 ARM64 (MC 1.20.5 - 1.21.x)",
+      "version": "21.0.5",
+      "fileId": "",
+      "downloadUrl": "",
+      "sha256": "",
+      "sizeBytes": 86000000
+    },
+    {
+      "id": "lwjgl3",
+      "name": "LWJGL3 + GL4ES / Zink / ANGLE Natives",
+      "version": "3.3.4",
+      "fileId": "",
+      "downloadUrl": "",
+      "sha256": "",
+      "sizeBytes": 45000000
+    }
+  ]
+}

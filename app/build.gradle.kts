@@ -22,7 +22,7 @@ android {
 
         // Configurable Google Drive runtime manifest URL (override via -PdriveManifestUrl=...)
         val driveManifestUrl = (project.findProperty("driveManifestUrl") as String?)
-            ?: "https://drive.google.com/uc?export=download&id=REPLACE_WITH_MANIFEST_FILE_ID"
+            ?: "https://drive.google.com/uc?export=download&id=1skBU4OhjT7cbA7Y0wS85h-muhe01QRNV"
         buildConfigField("String", "DRIVE_MANIFEST_URL", "\"$driveManifestUrl\"")
         buildConfigField("String", "APP_CHANNEL", "\"MCLand-SelfContained\"")
 

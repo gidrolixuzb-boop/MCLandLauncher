@@ -36,6 +36,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -73,11 +75,15 @@ jobs:
           if-no-files-found: error
 
       - name: Optional Google Drive Upload
-        if: ${{ inputs.upload_to_drive && secrets.GDRIVE_SERVICE_ACCOUNT_JSON != '' && secrets.GDRIVE_FOLDER_ID != '' }}
+        if: ${{ inputs.upload_to_drive == true }}
         env:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
         run: |
+          if [ -z "$GDRIVE_SERVICE_ACCOUNT_JSON" ] || [ -z "$GDRIVE_FOLDER_ID" ]; then
+            echo "Google Drive secrets not configured; skipping upload."
+            exit 0
+          fi
           python3 -m pip install --quiet google-api-python-client google-auth
           python3 drive/upload_to_drive.py \
             --file app/build/outputs/apk/release/MCLandLauncher.apk \

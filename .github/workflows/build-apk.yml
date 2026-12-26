@@ -39,13 +39,14 @@ jobs:
         with:
           gradle-version: "8.8"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install required SDK packages
+      - name: Install required Android SDK packages
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK_MGR="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MGR" ]; then
+            SDK_MGR="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)"
+          fi
+          yes | "$SDK_MGR" --licenses >/dev/null || true
+          "$SDK_MGR" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Run JVM unit tests
         run: gradle testDebugUnitTest --no-daemon
